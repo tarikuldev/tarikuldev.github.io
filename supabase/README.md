@@ -15,7 +15,7 @@ which validates the input, rate-limits by IP and stores it in the
    supabase link --project-ref <project-ref>
    supabase db push                                   # creates the table + RLS
    supabase secrets set \
-     ALLOWED_ORIGINS="https://www.khtarikul.dev,https://khtarikul.dev" \
+     ALLOWED_ORIGINS="https://tarikuldev.github.io" \
      IP_HASH_SALT="$(openssl rand -hex 32)"
    supabase functions deploy contact --no-verify-jwt
    ```

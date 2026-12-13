@@ -1,6 +1,6 @@
 # Tarikul Islam: portfolio
 
-Source for my personal portfolio site, intended for [www.khtarikul.dev](https://www.khtarikul.dev).
+Source for my personal portfolio site, live at [tarikuldev.github.io](https://tarikuldev.github.io).
 
 ## Built with
 

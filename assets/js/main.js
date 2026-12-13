@@ -3,6 +3,7 @@
 // Public Supabase Edge Function URL (not a secret). See supabase/README.md.
 const CONTACT_ENDPOINT =
   "https://hqzbguidhxppltpyqmzz.supabase.co/functions/v1/contact";
+const CONTACT_EMAIL = "tarikul.swe@gmail.com";
 const CONTACT_TIMEOUT_MS = 15000;
 const SUBMIT_COOLDOWN_MS = 30000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -276,7 +277,11 @@ function initContactForm() {
       alert("Thank you for your message! I will get back to you soon.");
     } catch (error) {
       console.error("Contact form error:", error);
-      alert("Sorry, your message could not be sent. Please try again later.");
+      // The free Supabase project pauses when idle, so fall back to email.
+      alert("The form is unavailable right now. Your email app will open with your message instead.");
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.subject)}` +
+        `&body=${encodeURIComponent(`${payload.message}\n\n${payload.name} (${payload.email})`)}`;
     } finally {
       isSubmitting = false;
       submitButton.disabled = false;
